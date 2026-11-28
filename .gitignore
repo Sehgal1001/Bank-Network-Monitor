@@ -1,0 +1,5 @@
+node_modules/
+network-monitor.db
+network-monitor.db-shm
+network-monitor.db-wal
+.env

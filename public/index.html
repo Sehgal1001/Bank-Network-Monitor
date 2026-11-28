@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank Network Monitor</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">BN</div><div><b>NetBank Monitor</b><small>NETWORK OPERATIONS</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-item" data-view="devices"><span>⌘</span> Devices</button>
+    <button class="nav-item" data-view="topology"><span>⌘</span> Topology</button>
+    <button class="nav-item" data-view="alerts"><span>⚠</span> Alerts <span class="nav-count" id="alertNavCount">0</span></button>
+    <button class="nav-item" data-view="logs"><span>≡</span> Monitoring Logs</button>
+    <button class="nav-item" data-view="tools"><span>⌗</span> Network Tools</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="status-card"><div class="pulse"></div><span>Monitoring service</span><b>Running</b></div><div class="sidebar-foot">Network Operations Console<br><span>v1.0 · Local deployment</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="crumb">Workspace / <strong id="crumb">Dashboard</strong></div><h1 id="pageTitle">Network Overview</h1></div><div class="top-actions"><span class="live"><i></i> LIVE</span><button id="themeToggle" class="icon-btn" title="Toggle appearance">☾</button><button class="avatar" title="Local administrator">AD</button></div></header>
+<section id="view-dashboard" class="view">
+<div class="welcome-row"><div><h2>Good evening, Administrator</h2><p>Monitor your network infrastructure and connectivity health.</p></div><button class="primary" id="checkAllBtn">↻ Run all checks</button></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-head">Total Devices <span class="stat-icon blue">⌘</span></div><strong id="statDevices">0</strong><small>Registered devices</small></div>
+<div class="stat-card"><div class="stat-head">Online <span class="stat-icon green">✓</span></div><strong id="statOnline">0</strong><small class="green-text">Available</small></div>
+<div class="stat-card"><div class="stat-head">Offline <span class="stat-icon red">!</span></div><strong id="statOffline">0</strong><small class="red-text">Needs attention</small></div>
+<div class="stat-card"><div class="stat-head">Avg. Latency <span class="stat-icon violet">⌁</span></div><strong><span id="statLatency">0</span><em> ms</em></strong><small>Online devices</small></div>
+</div>
+<div class="content-grid">
+<div class="panel"><div class="panel-title"><div><h3>Device Health</h3><p>Latest connectivity status</p></div><button class="text-btn" data-view="devices">View devices →</button></div><div id="healthList" class="health-list"></div></div>
+<div class="panel"><div class="panel-title"><div><h3>Network Summary</h3><p>Current infrastructure status</p></div></div><div class="donut-wrap"><div class="donut" id="donut"><div><strong id="donutPct">0%</strong><small>online</small></div></div><div class="legend"><div><i class="dot green-bg"></i>Online <b id="legendOnline">0</b></div><div><i class="dot red-bg"></i>Offline <b id="legendOffline">0</b></div><div><i class="dot gray-bg"></i>Unchecked <b id="legendUnchecked">0</b></div></div></div></div>
+</div>
+<div class="panel"><div class="panel-title"><div><h3>Recent Monitoring Activity</h3><p>Latest connection tests</p></div><button class="text-btn" data-view="logs">All logs →</button></div><div class="table-wrap"><table><thead><tr><th>DEVICE</th><th>IP ADDRESS</th><th>STATUS</th><th>LATENCY</th><th>TIME</th></tr></thead><tbody id="recentTable"></tbody></table></div></div>
+</section>
+<section id="view-devices" class="view hidden"><div class="section-toolbar"><div><h2>Device Inventory</h2><p>Manage monitored endpoints and network assets.</p></div><button class="primary" id="addDeviceBtn">＋ Add device</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>DEVICE</th><th>TYPE</th><th>IP ADDRESS</th><th>PORT</th><th>LOCATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="devicesTable"></tbody></table></div></div></section>
+<section id="view-topology" class="view hidden"><div class="section-toolbar"><div><h2>Network Topology</h2><p>Conceptual device map. Connections are illustrative; not discovered automatically.</p></div><button class="secondary" id="refreshTopology">Refresh</button></div><div class="panel topology-panel"><div id="topology" class="topology"></div><div class="topology-note">Add devices from Device Inventory. Topology grouping is based on device type and location.</div></div></section>
+<section id="view-alerts" class="view hidden"><div class="section-toolbar"><div><h2>Alerts & Incidents</h2><p>Connectivity incidents detected by monitoring checks.</p></div><button class="secondary" id="clearAckBtn">Clear acknowledged</button></div><div id="alertsList"></div></section>
+<section id="view-logs" class="view hidden"><div class="section-toolbar"><div><h2>Monitoring Logs</h2><p>Historical connectivity test results.</p></div><button class="secondary" id="exportLogsBtn">↓ Export CSV</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>DEVICE</th><th>IP</th><th>RESULT</th><th>LATENCY</th><th>MESSAGE</th><th>TIME</th></tr></thead><tbody id="logsTable"></tbody></table></div></div></section>
+<section id="view-tools" class="view hidden"><div class="section-toolbar"><div><h2>Network Tools</h2><p>Subnet calculator and text-based log analyzer.</p></div></div><div class="tools-grid"><div class="panel tool-panel"><h3>IPv4 Subnet Calculator</h3><p>Enter an address and CIDR prefix to calculate subnet details.</p><div class="field-row"><label>IPv4 Address<input id="subnetIP" value="192.168.10.25" placeholder="192.168.1.10"></label><label>CIDR Prefix<input id="subnetCIDR" type="number" min="0" max="32" value="24"></label></div><button class="primary" id="subnetCalc">Calculate subnet</button><div id="subnetResults" class="results"></div></div><div class="panel tool-panel"><h3>Network Log Analyzer</h3><p>Paste log text and summarize status/error terms.</p><textarea id="logInput" placeholder="Paste logs here...&#10;ERROR connection timeout&#10;INFO device online"></textarea><button class="primary" id="analyzeLogs">Analyze logs</button><div id="logResults" class="results"></div></div></div><div class="panel tool-panel"><h3>Local Host Information</h3><p>Details about the machine running the server (interface addresses may be sensitive—keep this local).</p><button class="secondary" id="hostInfoBtn">Show host information</button><pre id="hostInfo" class="host-info"></pre></div></section>
+</main>
+</div>
+<dialog id="deviceDialog"><form id="deviceForm" method="dialog"><div class="dialog-head"><h2 id="dialogTitle">Add device</h2><button type="button" class="icon-btn" id="closeDialog">×</button></div><input type="hidden" id="deviceId"><div class="form-grid"><label>Device name<input id="deviceName" required maxlength="80" placeholder="Branch router"></label><label>IPv4 address<input id="deviceIP" required placeholder="192.168.1.1"></label><label>Device type<select id="deviceType"><option>Router</option><option>Switch</option><option>Server</option><option>Workstation</option><option>Firewall</option><option>DNS Server</option><option>Other</option></select></label><label>Port<input id="devicePort" type="number" min="1" max="65535" value="80" required></label><label>Location<input id="deviceLocation" placeholder="Branch / Data Center"></label><label>Notes<input id="deviceNotes" placeholder="Optional details"></label></div><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save device</button></div></form></dialog>
+<div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
